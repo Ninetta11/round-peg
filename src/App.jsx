@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function Mark({ light = false, className = '' }) {
@@ -12,8 +12,114 @@ const services = [
 
 function Arrow({ diagonal = false }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span> }
 
+const websitePackages = [
+  {
+    name: 'Small business website',
+    price: '$1,500',
+    description: 'A considered, search-ready website to give your business a clear place online.',
+    inclusions: ['Search engine optimisation (SEO) foundation', 'Maintenance', 'Unlimited styling and content updates for 12 months'],
+    ongoing: '$99 a year',
+    ongoingDescription: 'Optional ongoing maintenance and styling/content updates after the first 12 months.',
+  },
+  {
+    name: 'eCommerce website',
+    price: '$5,000',
+    description: 'A polished online store designed to make browsing and buying feel straightforward.',
+    inclusions: ['Search engine optimisation (SEO) foundation', 'Maintenance', 'Unlimited product, styling and content updates for 12 months'],
+    ongoing: '$499 a year',
+    ongoingDescription: 'Optional ongoing maintenance and product, styling/content updates after the first 12 months.',
+  },
+]
+
+function WebsiteCommercePage() {
+  return <>
+    <header className="site-header detail-header">
+      <a className="brand" href="#/" aria-label="Round Peg Solutions home"><Mark /><span>round peg<br /><b>solutions</b></span></a>
+      <nav className="nav detail-nav" aria-label="Page navigation"><a href="#/services">Back to services</a><a className="nav-cta" href="#/contact">Talk to a human <Arrow diagonal /></a></nav>
+    </header>
+    <main className="service-detail" id="top">
+      <section className="detail-hero">
+        <p className="eyebrow"><i /> WEBSITES & ECOMMERCE</p>
+        <h1>Digital tools,<br /><em>made to fit.</em></h1>
+        <p>From a clear, confident small business website to a store that makes buying easy, get practical digital work with a real person alongside you.</p>
+        <a className="button button-dark" href="#packages">See starting prices <Arrow /></a>
+        <span className="detail-stamp">PLAIN TALK<br />THOUGHTFUL BUILD</span>
+      </section>
+      <section className="package-section" id="packages">
+        <div className="package-heading"><div><p className="eyebrow">STARTING PRICES</p><h2>Clear from<br />the <em>start.</em></h2></div><p>Every project is different. These starting prices make it easier to see which kind of build fits; we’ll confirm the scope and final quote together before work begins.</p></div>
+        <div className="package-grid">{websitePackages.map((item, index) => <article className={`package-card ${index === 1 ? 'package-clay' : ''}`} key={item.name}>
+          <div className="package-card-top"><span>0{index + 1} / {index === 0 ? 'SMALL BUSINESS' : 'ONLINE STORE'}</span><span aria-hidden="true">{index === 0 ? '↗' : '◉'}</span></div>
+          <h3>{item.name}</h3><p className="package-desc">{item.description}</p>
+          <div className="price"><span>STARTING AT</span><strong>{item.price}</strong></div>
+          <h4>Includes</h4>
+          <ul className="included-list">{item.inclusions.map((line) => <li key={line}><span aria-hidden="true">✓</span>{line}</li>)}</ul>
+          <div className="ongoing"><span className="eyebrow">OPTIONAL ONGOING CARE</span><strong>{item.ongoing}</strong><p>{item.ongoingDescription}</p></div>
+        </article>)}</div>
+        <p className="price-footnote">Ongoing care is optional after the included first 12 months. Annual prices may increase with inflation. Unlimited updates cover the items listed for each package; new features are scoped and quoted separately.</p>
+      </section>
+      <section className="detail-addons"><div><p className="eyebrow">OPTIONAL, SCOPED TO YOUR NEEDS</p><h2>A little extra<br /><em>help?</em></h2></div><div><p>Useful additions can be quoted separately, so you only pay for what your project needs.</p><ul><li>Domain and hosting setup</li><li>Moving existing content or products</li><li>Analytics setup</li></ul></div></section>
+      <section className="human-section">
+        <div className="human-mark"><Mark light /><span>GOOD PEOPLE.<br />GOOD COMMUNICATION.</span></div>
+        <div className="human-copy"><p className="eyebrow">A REAL PERSON, ALL THE WAY THROUGH</p><h2>No ticket maze.<br /><em>Just a conversation.</em></h2><p>You’ll deal with a real person who takes the time to understand your business, explain the options and keep you in the loop. After launch, you can choose the annual care option for ongoing maintenance and updates—or simply get in touch when you’re ready to scope something new.</p><div className="handover-note"><span>ALSO INCLUDED</span><strong>A clear handover, so you know how to use and manage what we’ve built.</strong></div><a className="button button-light" href="#/contact">Talk through your project <Arrow /></a></div>
+      </section>
+      <section className="detail-next"><p className="eyebrow">NOT SURE WHAT YOU NEED YET?</p><h2>We’ll work it out<br />with <em>you.</em></h2><a href="#/contact" className="button button-dark">Start with a conversation <Arrow diagonal /></a></section>
+    </main>
+    <footer><a className="brand footer-brand" href="#/"><Mark light /><span>round peg<br /><b>solutions</b></span></a><span>WEB & SYSTEMS THAT FIT REAL LIFE.</span><span>© {new Date().getFullYear()} ROUND PEG SOLUTIONS</span><a href="#top" className="back-top">BACK TO TOP ↑</a></footer>
+  </>
+}
+
+function AutomationPage() {
+  return <>
+    <header className="site-header detail-header">
+      <a className="brand" href="#/" aria-label="Round Peg Solutions home"><Mark /><span>round peg<br /><b>solutions</b></span></a>
+      <nav className="nav detail-nav" aria-label="Page navigation"><a href="#/services">Back to services</a><a className="nav-cta" href="#/contact">Talk to a human <Arrow diagonal /></a></nav>
+    </header>
+    <main className="automation-detail" id="top">
+      <section className="detail-hero automation-hero">
+        <p className="eyebrow"><i /> SMALL BUSINESS AUTOMATION</p>
+        <h1>Less busywork.<br /><em>More breathing room.</em></h1>
+        <p>Practical automation starts with understanding how your business works today. We’ll look at the tasks slowing you down and find an approach that fits your needs, tools and budget.</p>
+        <a className="button button-dark" href="#/contact">Discuss a free consultation <Arrow diagonal /></a>
+        <span className="detail-stamp">FREE FIRST CHAT<br />NO OBLIGATION</span>
+      </section>
+      <section className="automation-discovery">
+        <div><p className="eyebrow">NO TWO BUSINESSES ARE THE SAME</p><h2>Start with your<br /><em>real pain points.</em></h2></div>
+        <div><p>We offer a free consultation to hear what’s taking too much time, what keeps getting missed, and what you’d like to work better. We’ll consider your current process and tools before recommending anything.</p><p>There’s no one-size-fits-all package and no pressure to proceed. If there’s a good-fit opportunity, we’ll provide a written proposal with the recommended approach, scope, timing and cost—at no obligation.</p></div>
+      </section>
+      <section className="automation-examples"><div className="automation-examples-head"><p className="eyebrow">POSSIBLE PLACES TO START</p><h2>Where does the<br />busywork <em>live?</em></h2><p>These are common examples to explore in a consultation. The right solution depends on your actual workflow.</p></div><div className="automation-example-list"><article><span>01</span><div><h3>Repeated admin</h3><p>Tasks that involve copying, checking or re-entering the same information.</p></div></article><article><span>02</span><div><h3>Follow-ups and reminders</h3><p>Routine prompts or next steps that are easy to lose track of when things get busy.</p></div></article><article><span>03</span><div><h3>Tools that don’t talk</h3><p>Information that needs to move between the tools you already use.</p></div></article><article><span>04</span><div><h3>Repeat reports and documents</h3><p>Regular information-gathering or document tasks that take the same steps each time.</p></div></article></div></section>
+      <section className="automation-process"><p className="eyebrow">A CLEAR, LOW-PRESSURE PROCESS</p><h2>From “this takes too long”<br />to <em>something that fits.</em></h2><div className="automation-steps"><article><span>01 / LISTEN</span><h3>Free consultation</h3><p>Talk through your business, current tools and the things that are causing friction.</p></article><article><span>02 / UNDERSTAND</span><h3>Assess the workflow</h3><p>We look at your needs and pain points, then identify where a practical change may help.</p></article><article><span>03 / PROPOSE</span><h3>Get a clear proposal</h3><p>Receive a tailored recommendation with the scope, timing and price. No obligation to accept.</p></article><article><span>04 / IF YOU PROCEED</span><h3>Build, test, hand over</h3><p>We work through the agreed solution, check it with you, and provide a clear handover.</p></article></div></section>
+      <section className="automation-human"><div className="human-mark"><Mark light /><span>REAL PERSON.<br />PRACTICAL THINKING.</span></div><div><p className="eyebrow">A HUMAN PARTNER, NOT A BLACK BOX</p><h2>Understand it.<br /><em>Then automate it.</em></h2><p>You’ll be able to talk through the problem with a real person who listens, explains the trade-offs in plain language and keeps you involved. If you’d like help after handover, ongoing support can be discussed as part of your proposal.</p><a className="button button-light" href="#/contact">Ask about a free consultation <Arrow /></a></div></section>
+      <section className="detail-next"><p className="eyebrow">NO PRESSURE. JUST A FIRST CHAT.</p><h2>Let’s find the<br /><em>right fit.</em></h2><a href="#/contact" className="button button-dark">Talk through your workflow <Arrow diagonal /></a></section>
+    </main>
+    <footer><a className="brand footer-brand" href="#/"><Mark light /><span>round peg<br /><b>solutions</b></span></a><span>WEB & SYSTEMS THAT FIT REAL LIFE.</span><span>© {new Date().getFullYear()} ROUND PEG SOLUTIONS</span><a href="#top" className="back-top">BACK TO TOP ↑</a></footer>
+  </>
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [route, setRoute] = useState(() => window.location.hash.startsWith('#/') ? window.location.hash.slice(2) : '')
+
+  useEffect(() => {
+    const handleRoute = () => {
+      const isAppRoute = window.location.hash.startsWith('#/')
+      const nextRoute = isAppRoute ? window.location.hash.slice(2) : ''
+      setRoute(nextRoute)
+      if (nextRoute === 'websites-ecommerce' || nextRoute === 'small-business-automation') {
+        window.scrollTo(0, 0)
+      } else if (nextRoute) {
+        window.requestAnimationFrame(() => document.getElementById(nextRoute)?.scrollIntoView())
+      } else if (isAppRoute) {
+        window.scrollTo(0, 0)
+      }
+    }
+    window.addEventListener('hashchange', handleRoute)
+    handleRoute()
+    return () => window.removeEventListener('hashchange', handleRoute)
+  }, [])
+
+  if (route === 'websites-ecommerce') return <WebsiteCommercePage />
+  if (route === 'small-business-automation') return <AutomationPage />
+
   return <>
     <header className="site-header">
       <a className="brand" href="#top" aria-label="Round Peg Solutions home"><Mark /><span>round peg<br /><b>solutions</b></span></a>
@@ -38,7 +144,7 @@ function App() {
       <div className="ticker" aria-label="Round Peg Solutions: websites, eCommerce and small business automation"><div className="ticker-track" aria-hidden="true"><span className="ticker-content">WEBSITES <i>✳</i> ECOMMERCE <i>✳</i> SMALL BUSINESS AUTOMATION <i>✳</i> BUILT TO FIT <i>✳</i></span><span className="ticker-content">WEBSITES <i>✳</i> ECOMMERCE <i>✳</i> SMALL BUSINESS AUTOMATION <i>✳</i> BUILT TO FIT <i>✳</i></span></div></div>
       <section className="services section" id="services">
         <div className="section-heading"><div><p className="eyebrow">01 / WHAT WE DO</p><h2>Good work starts<br />with <em>the right fit.</em></h2></div><p className="section-lede">No off-the-shelf answers. Just useful digital work, shaped around the way your business actually runs.</p></div>
-        <div className="service-grid">{services.map((s) => <article className={`service-card ${s.tone}`} key={s.no}><div className="card-top"><span>{s.no} / {s.tag}</span><span className="card-symbol">{s.no === '01' ? '↗' : '⌘'}</span></div><h3>{s.title.split('\n').map((line) => <span key={line}>{line}<br /></span>)}</h3><p>{s.text}</p><ul>{s.points.map((point) => <li key={point}>{point}</li>)}</ul><a href="#contact" className="text-link">Explore this service <Arrow /></a></article>)}</div>
+        <div className="service-grid">{services.map((s) => <article className={`service-card ${s.tone}`} key={s.no}><div className="card-top"><span>{s.no} / {s.tag}</span><span className="card-symbol">{s.no === '01' ? '↗' : '⌘'}</span></div><h3>{s.title.split('\n').map((line) => <span key={line}>{line}<br /></span>)}</h3><p>{s.text}</p><ul>{s.points.map((point) => <li key={point}>{point}</li>)}</ul><a href={s.no === '01' ? '#/websites-ecommerce' : '#/small-business-automation'} className="text-link">Explore this service <Arrow /></a></article>)}</div>
       </section>
       <section className="manifesto" id="approach"><div className="manifesto-mark"><Mark light /><span>RPS<br />EST. FOR WHAT’S NEXT</span></div><div className="manifesto-content"><p className="eyebrow">02 / HOW WE WORK</p><h2>Small enough<br />to <em>listen.</em><br />Technical enough<br />to <em>make it work.</em></h2><div className="manifesto-bottom"><p>We start with your real-world friction. Then we find the simplest, most considered way to make it better—without the jargon.</p><a href="#contact" className="button button-light">A little about our approach <Arrow /></a></div></div><span className="manifesto-index">( 02 — 04 )</span></section>
       <section className="process section"><p className="eyebrow">03 / THE PROCESS</p><div className="process-head"><h2>Clear steps.<br /><em>No mystery.</em></h2><p>Good outcomes don’t need complicated theatre. Here’s how we get from “there has to be a better way” to a solution you can use.</p></div><div className="steps"><article><span>01</span><h3>Get curious</h3><p>We listen, ask the right questions, and get to the root of what’s not working.</p></article><article><span>02</span><h3>Make a plan</h3><p>A clear scope, practical recommendations, and no surprises hiding in the fine print.</p></article><article><span>03</span><h3>Build & refine</h3><p>Thoughtful work, shared along the way, shaped by your feedback and priorities.</p></article><article><span>04</span><h3>Leave you ready</h3><p>A confident handover, with the knowledge and support to keep things moving.</p></article></div></section>
