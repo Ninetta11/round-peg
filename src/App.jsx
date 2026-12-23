@@ -91,7 +91,7 @@ const websitePackages = [
     name: 'eCommerce website',
     price: '$5,000',
     description: 'A polished online store designed to make browsing and buying feel straightforward.',
-    inclusions: ['Search engine optimisation (SEO) foundation', 'Maintenance', 'Unlimited product, styling and content updates for 12 months'],
+    inclusions: ['Search engine optimisation (SEO) foundation', 'Analytics', 'Maintenance', 'Unlimited product, styling and content updates for 12 months'],
   },
 ]
 
