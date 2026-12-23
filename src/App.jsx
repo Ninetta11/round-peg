@@ -85,7 +85,7 @@ const websitePackages = [
     name: 'Business website',
     price: '$1,200',
     description: 'A considered, search-ready website to give your business a clear place online.',
-    inclusions: ['Search engine optimisation (SEO) foundation', 'Maintenance', 'Unlimited styling and content updates for 12 months'],
+    inclusions: ['Search engine optimisation (SEO) foundation', 'Hosting', 'Maintenance', 'Unlimited styling and content updates for 12 months'],
   },
   {
     name: 'eCommerce website',
