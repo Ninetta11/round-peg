@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import mindtrekScreenshot from './assets/mindtrek.png'
-import { emailjsConfig } from './emailjsConfig'
 import './App.css'
 
 function Mark({ light = false, className = '' }) {
@@ -16,34 +15,60 @@ const services = [
 function Arrow({ diagonal = false }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span> }
 
 function ContactForm() {
-  const formRef = useRef(null)
-  const [status, setStatus] = useState('idle')
-  const configured = Object.values(emailjsConfig).every(Boolean)
+  const contactForm = useRef(null)
+  const [formStatus, setFormStatus] = useState('idle')
+  const [formMessage, setFormMessage] = useState('')
 
-  async function sendRequest(event) {
+  async function handleContactSubmit(event) {
     event.preventDefault()
-    if (!configured || !formRef.current) return
-    setStatus('sending')
+
+    const form = contactForm.current
+    const config = {
+      serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+    }
+
+    if (!config.serviceId || !config.templateId || !config.publicKey) {
+      setFormStatus('error')
+      setFormMessage('The online form is temporarily unavailable. Please email enquiries@roundpegsolutions.com.au instead.')
+      return
+    }
+
+    setFormStatus('sending')
+    setFormMessage('')
+
     try {
-      await emailjs.sendForm(emailjsConfig.serviceId, emailjsConfig.templateId, formRef.current, { publicKey: emailjsConfig.publicKey })
-      formRef.current.reset()
-      setStatus('success')
+      await emailjs.sendForm(
+        config.serviceId,
+        config.templateId,
+        form,
+        {
+          publicKey: config.publicKey,
+          limitRate: { id: 'contact-form', throttle: 10000 },
+        },
+      )
+      setFormStatus('success')
+      setFormMessage('Thanks for getting in touch. Your enquiry has been sent.')
+      form.reset()
     } catch {
-      setStatus('error')
+      setFormStatus('error')
+      setFormMessage('We could not send your enquiry just now. Please email enquiries@roundpegsolutions.com.au instead.')
     }
   }
 
-  return <form ref={formRef} className="contact-form" onSubmit={sendRequest}>
+  return <form ref={contactForm} className="contact-form" onSubmit={handleContactSubmit}>
     <div className="contact-fields">
       <label>Business name<input name="business_name" autoComplete="organization" required /></label>
       <label>Your name<input name="name" autoComplete="name" required /></label>
       <label>Email address<input type="email" name="email" autoComplete="email" required /></label>
-      <label>Service you’re interested in<select name="service" defaultValue="" required><option value="" disabled>Select a service</option><option>Business Website</option><option>eCommerce Store</option><option>Automation</option><option>Both services</option><option>Something else</option></select></label>
+      <label>Phone number<input name="phone" type="tel" autoComplete="tel" maxLength="30" /></label>
+      <label className="contact-field-wide">Service you’re interested in<select name="service" defaultValue="" required><option value="" disabled>Select a service</option><option>Business Website</option><option>eCommerce Store</option><option>Automation</option><option>Both services</option><option>Something else</option></select></label>
       <label className="contact-field-wide">Tell me about your business<textarea name="business_description" rows="3" placeholder="What does your business do?" /></label>
       <label className="contact-field-wide">What information are you looking for?<textarea name="message" rows="4" placeholder="Tell me a little about what you need help with…" required /></label>
     </div>
-    <div className="contact-form-bottom"><button className="button button-light" type="submit" disabled={!configured || status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send your enquiry'} <Arrow diagonal /></button>
-      <span className="contact-form-status" aria-live="polite">{status === 'success' ? 'Thanks — your enquiry has been sent.' : status === 'error' ? 'Something went wrong. Please try again shortly.' : 'We’ll get back to you as soon as we can.'}</span>
+    <div className="contact-form-bottom"><button className="button button-light" type="submit" disabled={formStatus === 'sending'}>{formStatus === 'sending' ? 'Sending…' : 'Send your enquiry'} <Arrow diagonal /></button>
+      <span className="contact-form-status" aria-live="polite">{formStatus === 'success' ? 'Thanks — your enquiry has been sent.' : formStatus === 'error' ? 'Something went wrong. Please try again shortly.' : 'We’ll get back to you as soon as we can.'}</span>
     </div>
   </form>
 }
@@ -57,20 +82,16 @@ function routeFromPathname() {
 
 const websitePackages = [
   {
-    name: 'Small business website',
-    price: '$1,500',
+    name: 'Business website',
+    price: '$1,200',
     description: 'A considered, search-ready website to give your business a clear place online.',
     inclusions: ['Search engine optimisation (SEO) foundation', 'Maintenance', 'Unlimited styling and content updates for 12 months'],
-    ongoing: '$99 a year',
-    ongoingDescription: 'Optional ongoing maintenance and styling/content updates after the first 12 months.',
   },
   {
     name: 'eCommerce website',
     price: '$5,000',
     description: 'A polished online store designed to make browsing and buying feel straightforward.',
     inclusions: ['Search engine optimisation (SEO) foundation', 'Maintenance', 'Unlimited product, styling and content updates for 12 months'],
-    ongoing: '$499 a year',
-    ongoingDescription: 'Optional ongoing maintenance and product, styling/content updates after the first 12 months.',
   },
 ]
 
@@ -78,13 +99,13 @@ function WebsiteCommercePage() {
   return <>
     <header className="site-header detail-header">
       <a className="brand" href="../../" aria-label="Round Peg Solutions home"><Mark /><span>round peg<br /><b>solutions</b></span></a>
-      <nav className="nav detail-nav" aria-label="Page navigation"><a href="../../#services">Back to services</a><a className="nav-cta" href="../../#contact">Talk to a human <Arrow diagonal /></a></nav>
+      <nav className="nav detail-nav" aria-label="Page navigation"><a href="../../#services">Back to services</a><a className="nav-cta" href="../../#contact">Get in touch <Arrow diagonal /></a></nav>
     </header>
     <main className="service-detail" id="top">
       <section className="detail-hero website-hero">
         <p className="eyebrow"><i /> WEBSITE DESIGN & ECOMMERCE</p>
-        <h1>Small business<br /><em>websites & eCommerce.</em></h1>
-        <p>From a clear, confident small business website to a store that makes buying easy, get practical digital work with a real person alongside you.</p>
+        <h1>Websites<br /><em>& eCommerce.</em></h1>
+        <p>From a clear, confident business website to a store that makes buying easy, get practical digital work with a real person alongside you.</p>
         <a className="button button-dark" href="#packages">See starting prices <Arrow /></a>
         <span className="detail-stamp">PLAIN TALK<br />THOUGHTFUL BUILD</span>
       </section>
@@ -96,7 +117,6 @@ function WebsiteCommercePage() {
           <div className="price"><span>STARTING AT</span><strong>{item.price}</strong></div>
           <h4>Includes</h4>
           <ul className="included-list">{item.inclusions.map((line) => <li key={line}><span aria-hidden="true">✓</span>{line}</li>)}</ul>
-          <div className="ongoing"><span className="eyebrow">OPTIONAL ONGOING CARE</span><strong>{item.ongoing}</strong><p>{item.ongoingDescription}</p></div>
         </article>)}</div>
         <p className="price-footnote">Ongoing care is optional after the included first 12 months. Annual prices may increase with inflation. Unlimited updates cover the items listed for each package; new features are scoped and quoted separately.</p>
       </section>
@@ -115,7 +135,7 @@ function AutomationPage() {
   return <>
     <header className="site-header detail-header">
       <a className="brand" href="../../" aria-label="Round Peg Solutions home"><Mark /><span>round peg<br /><b>solutions</b></span></a>
-      <nav className="nav detail-nav" aria-label="Page navigation"><a href="../../#services">Back to services</a><a className="nav-cta" href="../../#contact">Talk to a human <Arrow diagonal /></a></nav>
+      <nav className="nav detail-nav" aria-label="Page navigation"><a href="../../#services">Back to services</a><a className="nav-cta" href="../../#contact">Get in touch <Arrow diagonal /></a></nav>
     </header>
     <main className="automation-detail" id="top">
       <section className="detail-hero automation-hero">
